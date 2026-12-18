@@ -17,10 +17,9 @@
 
 ## UI inspection
 
-- Answer rendered-style questions with `siyuan-devtools` (`read env` / `read tokens` / `read element` / `read contrast`) or `pnpm shot` (headless desktop/mobile screenshots), never with a new script.
-- `siyuan-devtools` keeps one resident browser session. Run `pnpm open` once; every later command reuses the same page. Do not `open` again — it kills the old Chrome.
-- Interaction and layout states need real events: `do hover ...`, `do menu ...`. Elements such as menu items are absent from the DOM until opened. `siyuan-devtools --help` lists every command.
-- After editing sources, wait for `[vite-plugin-siyuan] build #N ready`, then `siyuan-devtools reload` before measuring.
+- Answer rendered-style questions with the global `siyuan-devtools` skill (MCP `get_css_styles`, `take_snapshot`, `take_screenshot`), never with a new script.
+- Interaction and layout states need real events (`click` / `hover` / `fill` / `press_key`); elements such as menu items are absent from the DOM until opened.
+- After editing sources, wait for `[vite-plugin-siyuan] build #N ready` and the plugin's `reloadUI`, then measure.
 - A throwaway probe is the last resort, not the default.
 
 ## Dev watch
