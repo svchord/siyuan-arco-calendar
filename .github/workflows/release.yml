@@ -47,12 +47,12 @@ jobs:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
 
-      # Release PR 创建或更新后开启 auto-merge，等待 required checks 通过自动合并。
+      # 有打开的 Release PR 时开启 auto-merge；本 job 未 checkout，需用 GH_REPO 指定仓库。
       - name: Enable auto-merge for release PR
-        if: steps.release.outputs.prs_created == 'true'
         shell: bash
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
           gh pr list --label "autorelease: pending" --state open --json url --jq '.[].url' | while read -r url; do
