@@ -47,18 +47,20 @@ jobs:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
 
-      # 有打开的 Release PR 时开启 auto-merge；本 job 未 checkout，需用 GH_REPO 指定仓库。
+      # 有打开的 Release PR 时开启 auto-merge；直接读取 release-please 输出，避免 label 索引延迟。
       - name: Enable auto-merge for release PR
+        if: ${{ steps.release.outputs.prs_created == 'true' }}
         shell: bash
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           GH_REPO: ${{ github.repository }}
+          PRS: ${{ steps.release.outputs.prs }}
         run: |
           set -euo pipefail
-          gh pr list --label "autorelease: pending" --state open --json url --jq '.[].url' | while read -r url; do
-            [ -z "$url" ] && continue
-            if [ "$(gh pr view "$url" --json autoMergeRequest --jq '.autoMergeRequest == null')" = "true" ]; then
-              gh pr merge "$url" --auto --squash
+          printf '%s' "$PRS" | jq -r '.[].number' | while read -r number; do
+            [ -z "$number" ] && continue
+            if [ "$(gh pr view "$number" --json autoMergeRequest --jq '.autoMergeRequest == null')" = "true" ]; then
+              gh pr merge "$number" --auto --squash
             fi
           done
 
