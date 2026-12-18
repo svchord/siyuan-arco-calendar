@@ -30,17 +30,37 @@ jobs:
       tag_name: ${{ steps.release.outputs.tag_name }}
 
     steps:
+      # 由 GitHub App 生成 token：默认 GITHUB_TOKEN 创建的 Release PR 不会触发 CI。
+      - uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          client-id: ${{ vars.RELEASE_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
+
       # 每次 push 到 main 都会跑：有已合并的 Release PR 就建 tag + Release，
       # 否则开或更新 Release PR。Release PR 只改版本号与 CHANGELOG。
       - name: Release Please
         id: release
         uses: googleapis/release-please-action@v5
         with:
+          token: ${{ steps.app-token.outputs.token }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
-          # Release PR 由 GITHUB_TOKEN 创建时不会触发 CI，合并前看不到检查结果。
-          # 配置了 PAT 就用它，让 Release PR 也能跑 CI；没有则退回默认行为。
-          token: ${{ secrets.RELEASE_PLEASE_TOKEN || secrets.GITHUB_TOKEN }}
+
+      # Release PR 创建或更新后开启 auto-merge，等待 required checks 通过自动合并。
+      - name: Enable auto-merge for release PR
+        if: steps.release.outputs.prs_created == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          set -euo pipefail
+          gh pr list --label "autorelease: pending" --state open --json url --jq '.[].url' | while read -r url; do
+            [ -z "$url" ] && continue
+            if [ "$(gh pr view "$url" --json autoMergeRequest --jq '.autoMergeRequest')" = "null" ]; then
+              gh pr merge "$url" --auto --squash
+            fi
+          done
 
   # 打包与上传必须发生在 tag 之后，所以独立成 job 依赖上面的输出。
   # 只在「这次 push 刚好合并了 Release PR」或手动指定 tag 时执行。
