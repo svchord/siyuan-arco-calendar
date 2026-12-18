@@ -57,7 +57,7 @@ jobs:
           set -euo pipefail
           gh pr list --label "autorelease: pending" --state open --json url --jq '.[].url' | while read -r url; do
             [ -z "$url" ] && continue
-            if [ "$(gh pr view "$url" --json autoMergeRequest --jq '.autoMergeRequest')" = "null" ]; then
+            if [ "$(gh pr view "$url" --json autoMergeRequest --jq '.autoMergeRequest == null')" = "true" ]; then
               gh pr merge "$url" --auto --squash
             fi
           done
