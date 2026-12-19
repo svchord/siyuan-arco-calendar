@@ -30,7 +30,9 @@
     height: 100%;
     overflow: auto;
     padding: 12px;
-    background: var(--b3-theme-background, #ffffff);
+    /* Inherit whatever the host paints behind its dock pane (theme surface,
+       wallpaper, or custom tint) instead of hard-coding a theme variable. */
+    background: transparent;
     font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   }
 
