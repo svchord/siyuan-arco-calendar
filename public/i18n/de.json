@@ -22,9 +22,8 @@
   },
   "position": {
     "title": "Position des Einstiegs",
-    "description": "Oben links, oben rechts oder im rechten Dock wählen.",
-    "topLeft": "Oben links",
-    "topRight": "Oben rechts",
+    "description": "Obere Leiste oder rechtes Dock wählen; die Position in der oberen Leiste wird in SiYuan angepasst.",
+    "top": "Obere Leiste",
     "dock": "Dock"
   },
   "settings": {

@@ -22,9 +22,8 @@
   },
   "position": {
     "title": "버튼 진입 위치",
-    "description": "왼쪽 위, 오른쪽 위 또는 오른쪽 도크에서 선택하세요.",
-    "topLeft": "왼쪽 위",
-    "topRight": "오른쪽 위",
+    "description": "상단 막대 또는 오른쪽 도크에서 선택하세요. 상단 막대 내 위치는 SiYuan에서 조정합니다.",
+    "top": "상단 막대",
     "dock": "도크"
   },
   "settings": {

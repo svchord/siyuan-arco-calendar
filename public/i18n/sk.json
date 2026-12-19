@@ -22,9 +22,8 @@
   },
   "position": {
     "title": "Poloha tlačidla",
-    "description": "Vyberte vľavo hore, vpravo hore alebo pravý dok.",
-    "topLeft": "Vľavo hore",
-    "topRight": "Vpravo hore",
+    "description": "Vyberte horný panel alebo pravý dok; polohu v hornom paneli upravíte v SiYuan.",
+    "top": "Horný panel",
     "dock": "Dok"
   },
   "settings": {

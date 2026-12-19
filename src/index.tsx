@@ -6,7 +6,6 @@ import { type HostContextValue } from '@/lib/host';
 import { CALENDAR_ICON_ID, CALENDAR_ICON_SVG, resolveCalendarIconId, watchForHostCalendarIcon } from '@/lib/icons';
 import { CALENDAR_HEATMAP_WIDTH, CALENDAR_PANEL_WIDTH } from '@/lib/layout';
 import { getAnchorRect, positionPopup, type AnchorRect } from '@/lib/popup-position';
-import { syncTopBarOrder } from '@/lib/topbar-order';
 import type { PluginI18n } from '@/types/i18n';
 import './index.css';
 
@@ -135,7 +134,7 @@ export default class ArcoCalendarPlugin extends Plugin {
     if (this.settings.position === 'dock') {
       this.addDockItem();
     } else {
-      this.addTopItem(this.settings.position === 'top-right' ? 'right' : 'left');
+      this.addTopItem();
     }
   }
 
@@ -158,13 +157,14 @@ export default class ArcoCalendarPlugin extends Plugin {
     this.dockRoots.clear();
   }
 
-  private addTopItem(direction: 'left' | 'right') {
+  private addTopItem() {
     const iconId = resolveCalendarIconId();
     this.topElement = this.addTopBar({
       id: TOP_BAR_ID,
       icon: iconId,
       title: this.i18nData.openCalendar,
-      position: direction,
+      // Initial placement only: the host's persisted entry order decides the actual side afterwards.
+      position: 'left',
       callback: () => {
         this.toggleCalendar();
       },
@@ -181,10 +181,6 @@ export default class ArcoCalendarPlugin extends Plugin {
         use?.setAttribute('xlink:href', `#${resolveCalendarIconId()}`);
       });
     }
-
-    void syncTopBarOrder(this.topElement?.dataset.topbarEntry, direction).catch(() => {
-      // Keep the current host order if the visibility API is unavailable.
-    });
   }
 
   private addDockItem() {
@@ -298,7 +294,7 @@ export default class ArcoCalendarPlugin extends Plugin {
   }
 
   private placePopup(popup: HTMLElement, anchor: AnchorRect) {
-    positionPopup(popup, anchor, this.settings.position === 'top-right');
+    positionPopup(popup, anchor, anchor.left > window.innerWidth / 2);
   }
 
   private closeCalendar() {

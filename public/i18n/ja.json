@@ -22,9 +22,8 @@
   },
   "position": {
     "title": "ボタンの表示位置",
-    "description": "左上、右上、または右ドックから選択します。",
-    "topLeft": "左上",
-    "topRight": "右上",
+    "description": "トップバーまたは右ドックから選択します。トップバー内の位置は SiYuan で調整できます。",
+    "top": "トップバー",
     "dock": "ドック"
   },
   "settings": {

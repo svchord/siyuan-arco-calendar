@@ -22,9 +22,8 @@
   },
   "position": {
     "title": "Posizione del pulsante",
-    "description": "Scegli in alto a sinistra, in alto a destra o nel dock destro.",
-    "topLeft": "In alto a sinistra",
-    "topRight": "In alto a destra",
+    "description": "Scegli la barra superiore o il dock destro; la posizione nella barra superiore si regola in SiYuan.",
+    "top": "Barra superiore",
     "dock": "Dock"
   },
   "settings": {

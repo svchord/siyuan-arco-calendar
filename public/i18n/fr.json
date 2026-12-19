@@ -22,9 +22,8 @@
   },
   "position": {
     "title": "Position d'entrée du bouton",
-    "description": "Choisissez en haut à gauche, à droite ou dans le panneau droit.",
-    "topLeft": "En haut à gauche",
-    "topRight": "En haut à droite",
+    "description": "Choisissez la barre supérieure ou le panneau droit ; la position dans la barre supérieure se règle dans SiYuan.",
+    "top": "Barre supérieure",
     "dock": "Dock"
   },
   "settings": {

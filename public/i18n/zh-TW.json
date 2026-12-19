@@ -22,9 +22,8 @@
   },
   "position": {
     "title": "按鈕入口位置",
-    "description": "選擇頂欄左側、頂欄右側或右側邊欄",
-    "topLeft": "頂欄左",
-    "topRight": "頂欄右",
+    "description": "選擇頂欄或右側邊欄；頂欄內的位置可在思源中調整",
+    "top": "頂欄",
     "dock": "邊欄"
   },
   "settings": {

@@ -22,9 +22,8 @@
   },
   "position": {
     "title": "Posición de entrada del botón",
-    "description": "Elige arriba a la izquierda, arriba a la derecha o el panel derecho.",
-    "topLeft": "Arriba izquierda",
-    "topRight": "Arriba derecha",
+    "description": "Elige la barra superior o el panel derecho; la posición en la barra superior se ajusta en SiYuan.",
+    "top": "Barra superior",
     "dock": "Muelle"
   },
   "settings": {

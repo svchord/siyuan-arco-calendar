@@ -22,9 +22,8 @@
   },
   "position": {
     "title": "Pozycja przycisku",
-    "description": "Wybierz lewy górny, prawy górny róg lub prawy dok.",
-    "topLeft": "Lewy górny",
-    "topRight": "Prawy górny",
+    "description": "Wybierz górny pasek lub prawy dok; pozycję na górnym pasku dostosujesz w SiYuan.",
+    "top": "Górny pasek",
     "dock": "Dok"
   },
   "settings": {

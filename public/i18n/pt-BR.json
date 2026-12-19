@@ -22,9 +22,8 @@
   },
   "position": {
     "title": "Posição do botão de entrada",
-    "description": "Escolha canto superior esquerdo, superior direito ou o dock direito.",
-    "topLeft": "Superior esquerdo",
-    "topRight": "Superior direito",
+    "description": "Escolha a barra superior ou o dock direito; a posição na barra superior é ajustada no SiYuan.",
+    "top": "Barra superior",
     "dock": "Dock"
   },
   "settings": {

@@ -8,7 +8,7 @@ A calendar panel plugin for SiYuan Note. Open a calendar from the top bar or doc
 
 ## Features
 
-- Three entry positions: top-left, top-right, or dock
+- Two entry positions: the top bar or the dock; top-bar entries start on the left and can then be repositioned in SiYuan
 - Existing daily notes are highlighted on the month calendar; click any date to open or create it
 - Existing notes use a soft accent-tinted disc; days without a note stay plain, and notes with unfinished tasks show an amber corner dot
 - Today carries a small dot under the date, which switches to the contrast colour once selected so it never blends into the chip

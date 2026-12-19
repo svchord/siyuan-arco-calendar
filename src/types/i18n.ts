@@ -32,8 +32,7 @@ export interface PluginI18n {
   position: {
     title: string;
     description: string;
-    topLeft: string;
-    topRight: string;
+    top: string;
     dock: string;
   };
   settings: {

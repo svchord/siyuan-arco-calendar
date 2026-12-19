@@ -1,4 +1,4 @@
-export type EntryPosition = 'top-left' | 'top-right' | 'dock';
+export type EntryPosition = 'top' | 'dock';
 export type WeekStart = 0 | 1;
 
 export interface PluginSettings {
@@ -11,14 +11,15 @@ export interface PluginSettings {
 }
 
 export const DEFAULT_SETTINGS: PluginSettings = {
-  position: 'top-left',
+  position: 'top',
   weekStartsOn: 1,
   showWeekNumbers: false,
   showTaskMarkers: true,
   useHostAccent: false,
 };
 
-const POSITIONS: EntryPosition[] = ['top-left', 'top-right', 'dock'];
+const POSITIONS: EntryPosition[] = ['top', 'dock'];
+const LEGACY_TOP_POSITIONS = new Set(['top-left', 'top-right']);
 
 export function isEntryPosition(value: unknown): value is EntryPosition {
   return typeof value === 'string' && POSITIONS.includes(value as EntryPosition);
@@ -47,8 +48,13 @@ export function normalizeSettings(value: unknown): PluginSettings {
     return { ...DEFAULT_SETTINGS };
   }
   const settings = value as Partial<PluginSettings>;
+  const position = isEntryPosition(settings.position)
+    ? settings.position
+    : typeof settings.position === 'string' && LEGACY_TOP_POSITIONS.has(settings.position)
+      ? 'top'
+      : DEFAULT_SETTINGS.position;
   return {
-    position: isEntryPosition(settings.position) ? settings.position : DEFAULT_SETTINGS.position,
+    position,
     weekStartsOn: isWeekStart(settings.weekStartsOn) ? settings.weekStartsOn : DEFAULT_SETTINGS.weekStartsOn,
     showWeekNumbers:
       typeof settings.showWeekNumbers === 'boolean' ? settings.showWeekNumbers : DEFAULT_SETTINGS.showWeekNumbers,

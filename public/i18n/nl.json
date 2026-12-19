@@ -22,9 +22,8 @@
   },
   "position": {
     "title": "Positie van de knop",
-    "description": "Kies linksboven, rechtsboven of het rechterdock.",
-    "topLeft": "Linksboven",
-    "topRight": "Rechtsboven",
+    "description": "Kies de bovenbalk of het rechterdock; de positie in de bovenbalk wordt in SiYuan aangepast.",
+    "top": "Bovenbalk",
     "dock": "Dock"
   },
   "settings": {

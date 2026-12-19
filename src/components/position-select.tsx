@@ -20,17 +20,10 @@ export function PositionSelect({ value, onChange, className }: PositionSelectPro
         aria-label={i18n.position.title}
         data-slot="position-select"
       >
-        <SelectValue>
-          {value === 'top-left'
-            ? i18n.position.topLeft
-            : value === 'top-right'
-              ? i18n.position.topRight
-              : i18n.position.dock}
-        </SelectValue>
+        <SelectValue>{value === 'top' ? i18n.position.top : i18n.position.dock}</SelectValue>
       </SelectTrigger>
       <SelectContent alignItemWithTrigger={false} className={cn('sy-calendar-portal', isDark && 'dark')}>
-        <SelectItem value="top-left">{i18n.position.topLeft}</SelectItem>
-        <SelectItem value="top-right">{i18n.position.topRight}</SelectItem>
+        <SelectItem value="top">{i18n.position.top}</SelectItem>
         <SelectItem value="dock">{i18n.position.dock}</SelectItem>
       </SelectContent>
     </Select>

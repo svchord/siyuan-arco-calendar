@@ -54,8 +54,7 @@ const i18n: PluginI18n = {
   position: {
     title: 'Position',
     description: 'Entry position',
-    topLeft: 'Top left',
-    topRight: 'Top right',
+    top: 'Top bar',
     dock: 'Dock',
   },
   settings: {

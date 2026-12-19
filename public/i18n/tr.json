@@ -22,9 +22,8 @@
   },
   "position": {
     "title": "Düğme giriş konumu",
-    "description": "Sol üst, sağ üst veya sağ yuvayı seçin.",
-    "topLeft": "Sol üst",
-    "topRight": "Sağ üst",
+    "description": "Üst çubuğu veya sağ yuvayı seçin; üst çubuktaki konum SiYuan içinde ayarlanır.",
+    "top": "Üst çubuk",
     "dock": "Yuva"
   },
   "settings": {

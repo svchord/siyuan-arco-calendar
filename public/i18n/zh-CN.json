@@ -22,9 +22,8 @@
   },
   "position": {
     "title": "按钮入口位置",
-    "description": "选择顶栏左侧、顶栏右侧或右侧边栏",
-    "topLeft": "顶栏左",
-    "topRight": "顶栏右",
+    "description": "选择顶栏或右侧边栏；顶栏内的位置可在思源中调整",
+    "top": "顶栏",
     "dock": "边栏"
   },
   "settings": {

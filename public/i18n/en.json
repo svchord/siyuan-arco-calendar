@@ -22,9 +22,8 @@
   },
   "position": {
     "title": "Button entrance position",
-    "description": "Choose top-left, top-right, or the right dock.",
-    "topLeft": "Top left",
-    "topRight": "Top right",
+    "description": "Choose the top bar or the right dock; the position within the top bar is adjusted in SiYuan.",
+    "top": "Top bar",
     "dock": "Dock"
   },
   "settings": {

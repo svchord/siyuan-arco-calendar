@@ -91,8 +91,7 @@ const i18n: PluginI18n = {
   position: {
     title: 'Position',
     description: 'Entry position',
-    topLeft: 'Top left',
-    topRight: 'Top right',
+    top: 'Top bar',
     dock: 'Dock',
   },
   settings: {
@@ -303,13 +302,37 @@ describe('CalendarPanel', () => {
 });
 
 describe('CalendarSettings', () => {
+  it('offers only the top bar and dock entry positions', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    renderWithHost(
+      <CalendarSettings
+        settings={{
+          position: 'top',
+          weekStartsOn: 1,
+          showWeekNumbers: false,
+          showTaskMarkers: true,
+          useHostAccent: false,
+        }}
+        onChange={onChange}
+      />
+    );
+
+    await user.click(screen.getByRole('combobox', { name: 'Position' }));
+    expect(await screen.findByRole('option', { name: 'Top bar' })).toBeInTheDocument();
+    expect(screen.getByRole('option', { name: 'Dock' })).toBeInTheDocument();
+    expect(screen.queryByRole('option', { name: 'Top left' })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('option', { name: 'Dock' }));
+    expect(onChange).toHaveBeenCalledWith({ position: 'dock' });
+  });
+
   it('updates week start and week-number preferences', async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();
     renderWithHost(
       <CalendarSettings
         settings={{
-          position: 'top-left',
+          position: 'top',
           weekStartsOn: 1,
           showWeekNumbers: false,
           showTaskMarkers: true,

@@ -22,9 +22,8 @@
   },
   "position": {
     "title": "Posisi tombol masuk",
-    "description": "Pilih kiri atas, kanan atas, atau dok kanan.",
-    "topLeft": "Kiri atas",
-    "topRight": "Kanan atas",
+    "description": "Pilih bilah atas atau dok kanan; posisi di bilah atas diatur di SiYuan.",
+    "top": "Bilah atas",
     "dock": "Dok"
   },
   "settings": {
