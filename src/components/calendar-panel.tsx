@@ -1,6 +1,6 @@
 import { addMonths, endOfMonth, format, startOfMonth } from 'date-fns';
 import { CalendarDaysIcon, RefreshCwIcon, Settings2Icon } from 'lucide-react';
-import { useMemo, useState, useEffect } from 'react';
+import { useMemo, useState, useEffect, useRef } from 'react';
 import { pushErrMsg, pushMsg } from '@/api/api';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
@@ -20,6 +20,7 @@ import { useNotebooks } from '@/hooks/use-notebooks';
 import { useHost } from '@/lib/host';
 import { formatMsg } from '@/lib/i18n';
 import { CALENDAR_SETTINGS_WIDTH } from '@/lib/layout';
+import { closeMenuPopup } from '@/lib/menu-popup';
 import { DEFAULT_SETTINGS, type PluginSettings } from '@/lib/storage';
 import { cn } from '@/lib/utils';
 
@@ -50,6 +51,8 @@ export function CalendarPanel({
   const notebooks = useNotebooks();
   const dailyNotes = useDailyNotes(notebooks.selectedNotebook);
   const [view, setView] = useState<PanelViewMode>(initialView);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const settingsPopupRef = useRef<HTMLDivElement>(null);
   const [heatmapYear, setHeatmapYear] = useState(() => new Date().getFullYear());
   const [focusDate, setFocusDate] = useState<Date>();
   const activity = useNoteActivity(notebooks.selectedNotebook, view === 'heatmap' ? heatmapYear : undefined);
@@ -89,6 +92,16 @@ export function CalendarPanel({
     } catch {
       // Persisting the active view is optional.
     }
+  };
+
+  const handleSettingsOpenChange = (open: boolean) => {
+    if (open) {
+      settingsPopupRef.current?.style.removeProperty('visibility');
+      settingsPopupRef.current?.style.removeProperty('transition');
+      setSettingsOpen(true);
+      return;
+    }
+    closeMenuPopup(settingsPopupRef.current, () => setSettingsOpen(false));
   };
 
   const footerLabel =
@@ -161,7 +174,7 @@ export function CalendarPanel({
                 void notebooks.selectNotebook(notebookId);
               }}
             />
-            <Popover>
+            <Popover open={settingsOpen} onOpenChange={handleSettingsOpenChange}>
               <PopoverTrigger
                 aria-label={i18n.settings.title}
                 title={i18n.settings.title}
@@ -174,6 +187,8 @@ export function CalendarPanel({
                 <Settings2Icon className="size-4" />
               </PopoverTrigger>
               <PopoverContent
+                ref={settingsPopupRef}
+                data-ts-popup="menu"
                 align="end"
                 sideOffset={6}
                 style={{ width: CALENDAR_SETTINGS_WIDTH, maxWidth: 'calc(100vw - 16px)' }}

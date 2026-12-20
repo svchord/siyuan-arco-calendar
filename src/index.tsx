@@ -6,6 +6,7 @@ import { type HostContextValue } from '@/lib/host';
 import { CALENDAR_ICON_ID, CALENDAR_ICON_SVG, resolveCalendarIconId, watchForHostCalendarIcon } from '@/lib/icons';
 import { CALENDAR_HEATMAP_WIDTH, CALENDAR_PANEL_WIDTH } from '@/lib/layout';
 import { getAnchorRect, positionPopup, type AnchorRect } from '@/lib/popup-position';
+import { closeMenuPopup } from '@/lib/menu-popup';
 import type { PluginI18n } from '@/types/i18n';
 import './index.css';
 
@@ -230,6 +231,7 @@ export default class ArcoCalendarPlugin extends Plugin {
     const anchor = getAnchorRect(this.topElement);
     const popup = document.createElement('div');
     popup.className = 'sy-calendar-popup';
+    popup.dataset.tsPopup = 'menu';
     popup.style.setProperty('--calendar-panel-width', `${CALENDAR_PANEL_WIDTH}px`);
     popup.style.setProperty('--calendar-heatmap-width', `${CALENDAR_HEATMAP_WIDTH}px`);
     popup.dataset.name = 'Calendar';
@@ -298,16 +300,23 @@ export default class ArcoCalendarPlugin extends Plugin {
   }
 
   private closeCalendar() {
+    const popup = this.popupElement;
+    const root = this.popupRoot;
+    if (!popup && !root) {
+      return;
+    }
+
     this.cleanupPopupListeners?.();
     this.cleanupPopupListeners = undefined;
     this.popupResizeObserver?.disconnect();
     this.popupResizeObserver = undefined;
-
-    const root = this.popupRoot;
-    this.popupRoot = undefined;
-    root?.unmount();
-
-    this.popupElement?.remove();
     this.popupElement = undefined;
+    this.popupRoot = undefined;
+
+    const close = () => {
+      root?.unmount();
+      popup?.remove();
+    };
+    closeMenuPopup(popup, close);
   }
 }
