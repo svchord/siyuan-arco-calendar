@@ -31,16 +31,16 @@
 插件使用 shadcn/Base UI 的 CSS 变量，可以直接在主题或代码片段中覆盖：
 
 ```css
-.sy-calendar-root,
+/* 公共主题变量 */
+.sy-calendar-popup,
+.sy-calendar-dock,
 .sy-calendar-portal,
-.sy-calendar-setting,
-.sy-calendar-popup {
+.sy-calendar-setting {
   /* 主色和主色文字 */
   --primary: #3575f0;
   --primary-foreground: #ffffff;
 
-  /* 页面和卡片 */
-  --background: var(--b3-menu-background);
+  /* 正文和卡片 */
   --foreground: var(--b3-theme-on-background);
   --card: var(--b3-menu-background);
   --card-foreground: var(--b3-theme-on-background);
@@ -56,6 +56,28 @@
 
   /* 圆角 */
   --radius: 0.625rem;
+
+  /* 日历面板和二级浮层共用的阴影，可分别在对应区块覆盖 */
+  --popover-shadow: var(--b3-dialog-shadow);
+}
+
+/* 1. 顶栏日历面板：默认对齐宿主 menu */
+.sy-calendar-popup {
+  --background: var(--b3-menu-background);
+}
+
+/* 2. 二级浮层（设置、下拉、提示）：默认对齐宿主 menu */
+.sy-calendar-portal,
+.sy-calendar-setting {
+  --background: var(--b3-menu-background);
+  --popover: var(--b3-menu-background);
+  --popover-foreground: var(--b3-theme-on-background);
+}
+
+/* 3. 边栏日历：默认透出宿主侧边栏，内部控件基色也随透明壳体 */
+.sy-calendar-dock {
+  --sidebar: transparent;
+  --background: transparent;
 }
 
 /* 暗色模式单独覆盖 */
@@ -70,17 +92,22 @@
 
 默认情况下 `--primary` 回退到 Vega 预设的中性色阶。开启设置中的「使用主题色」后，插件改为在 `<html>` 上发布 `--arco-calendar-accent` / `--arco-calendar-accent-foreground`，由它们接管 `--primary`，从而跟随思源主题强调色；想固定配色时覆盖上面两个变量即可。
 
+三类背景互相独立：顶栏面板的 `--background`、二级浮层的 `--popover` / `--background`、边栏的 `--sidebar` / `--background` 分别作用在各自包装层上，覆盖其中一个不会影响其他场景。顶栏面板和二级浮层默认对齐宿主 menu（`--b3-menu-background`）；边栏外层默认 `--sidebar: transparent` 透出宿主侧边栏，内部控件基色默认 `--background: transparent` 跟随该表面，需要单独指定边栏内部控件颜色时在 `.sy-calendar-dock` 上覆盖 `--background`。阴影通过 `--popover-shadow` 覆盖，默认跟随 `--b3-dialog-shadow`。
+
 主要使用的变量：
 
-| 变量                                 | 作用                           |
-| ------------------------------------ | ------------------------------ |
-| `--primary` / `--primary-foreground` | 今天按钮、选中日期、焦点强调色 |
-| `--background` / `--foreground`      | 面板底色和正文颜色             |
-| `--card` / `--card-foreground`       | 面板卡片颜色                   |
-| `--muted` / `--muted-foreground`     | 周数、提示文字和弱化背景       |
-| `--border` / `--input`               | 分隔线、边框和输入控件         |
-| `--ring`                             | 键盘焦点环                     |
-| `--radius`                           | 面板和控件的圆角               |
+| 变量                                 | 作用                             |
+| ------------------------------------ | -------------------------------- |
+| `--primary` / `--primary-foreground` | 今天按钮、选中日期、焦点强调色   |
+| `--background` / `--foreground`      | 各场景包装层分别生效的底色/正文  |
+| `--card` / `--card-foreground`       | 面板卡片颜色                     |
+| `--muted` / `--muted-foreground`     | 周数、提示文字和弱化背景         |
+| `--border` / `--input`               | 分隔线、边框和输入控件           |
+| `--ring`                             | 键盘焦点环                       |
+| `--radius`                           | 面板和控件的圆角                 |
+| `--popover` / `--popover-foreground` | 二级浮层背景和文字，默认宿主菜单 |
+| `--popover-shadow`                   | 日历面板和弹层阴影，默认宿主阴影 |
+| `--sidebar`                          | 边栏外层背景，默认透明透出宿主   |
 
 ## 开发
 

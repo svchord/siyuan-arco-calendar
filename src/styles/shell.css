@@ -10,11 +10,10 @@
     padding: 16px;
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    background: var(--popover);
-    box-shadow:
-      0 4px 6px -1px #0000001a,
-      0 2px 4px -2px #0000001a;
-    color: var(--popover-foreground);
+    /* Calendar panel surface; nested popovers use --popover. */
+    background: var(--background);
+    box-shadow: var(--popover-shadow);
+    color: var(--foreground);
     outline: none;
     font-size: 14px;
     line-height: 1.5;
@@ -30,9 +29,10 @@
     height: 100%;
     overflow: auto;
     padding: 12px;
-    /* Inherit whatever the host paints behind its dock pane (theme surface,
-       wallpaper, or custom tint) instead of hard-coding a theme variable. */
-    background: transparent;
+    /* Transparent by default so the host dock pane paints behind it (theme
+       surface, wallpaper, or custom tint); override --sidebar to paint an
+       explicit plugin background. */
+    background: var(--sidebar);
     font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   }
 
@@ -48,4 +48,9 @@
     font-size: 14px;
     line-height: 1.5;
   }
+}
+
+/* Vendored popup primitives hard-code shadow-md; keep every portal on the plugin token. */
+.sy-calendar-portal {
+  box-shadow: var(--popover-shadow);
 }

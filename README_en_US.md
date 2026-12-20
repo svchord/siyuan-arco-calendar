@@ -31,16 +31,16 @@ Requires SiYuan 3.8.5 or newer.
 The plugin uses shadcn/Base UI CSS variables, which can be overridden in a theme or code snippet:
 
 ```css
-.sy-calendar-root,
+/* Shared theme variables */
+.sy-calendar-popup,
+.sy-calendar-dock,
 .sy-calendar-portal,
-.sy-calendar-setting,
-.sy-calendar-popup {
+.sy-calendar-setting {
   /* Primary accent and its foreground */
   --primary: #3575f0;
   --primary-foreground: #ffffff;
 
-  /* Page and card colors */
-  --background: var(--b3-menu-background);
+  /* Body text and cards */
   --foreground: var(--b3-theme-on-background);
   --card: var(--b3-menu-background);
   --card-foreground: var(--b3-theme-on-background);
@@ -56,6 +56,28 @@ The plugin uses shadcn/Base UI CSS variables, which can be overridden in a theme
 
   /* Radius */
   --radius: 0.625rem;
+
+  /* Shared by the panel and overlays; override per context if needed */
+  --popover-shadow: var(--b3-dialog-shadow);
+}
+
+/* 1. Top-bar calendar panel: follows the host menu by default */
+.sy-calendar-popup {
+  --background: var(--b3-menu-background);
+}
+
+/* 2. Overlays (settings, dropdowns, tooltips): follow the host menu by default */
+.sy-calendar-portal,
+.sy-calendar-setting {
+  --background: var(--b3-menu-background);
+  --popover: var(--b3-menu-background);
+  --popover-foreground: var(--b3-theme-on-background);
+}
+
+/* 3. Dock calendar: shows the host sidebar; control bases stay transparent */
+.sy-calendar-dock {
+  --sidebar: transparent;
+  --background: transparent;
 }
 
 /* Dark-mode overrides */
@@ -70,17 +92,22 @@ The plugin uses shadcn/Base UI CSS variables, which can be overridden in a theme
 
 By default `--primary` falls back to the Vega neutral palette. With the "use theme color" setting enabled, the plugin publishes `--arco-calendar-accent` / `--arco-calendar-accent-foreground` on `<html>` and those take over `--primary`, so emphasis surfaces follow the SiYuan accent. Override the two variables above to pin a fixed palette instead.
 
+The three backgrounds are independent: the top-bar panel's `--background`, the overlays' `--popover` / `--background`, and the dock's `--sidebar` / `--background` are scoped to their own wrappers, so overriding one does not affect the others. The top-bar panel and overlays follow the host menu (`--b3-menu-background`) by default. The dock shell uses `--sidebar: transparent` to show the host sidebar, and its inner control bases use `--background: transparent` so they follow that surface; override `--background` on `.sy-calendar-dock` to give dock controls a separate color. Shadows use `--popover-shadow` (defaults to the host's `--b3-dialog-shadow`).
+
 Main variables:
 
-| Variable                             | Purpose                                   |
-| ------------------------------------ | ----------------------------------------- |
-| `--primary` / `--primary-foreground` | Today button, selected date, accent color |
-| `--background` / `--foreground`      | Panel background and body text            |
-| `--card` / `--card-foreground`       | Panel card colors                         |
-| `--muted` / `--muted-foreground`     | Week numbers, hints, and muted surfaces   |
-| `--border` / `--input`               | Dividers, borders, and input controls     |
-| `--ring`                             | Keyboard focus ring                       |
-| `--radius`                           | Panel and control radius                  |
+| Variable                             | Purpose                                                |
+| ------------------------------------ | ------------------------------------------------------ |
+| `--primary` / `--primary-foreground` | Today button, selected date, accent color              |
+| `--background` / `--foreground`      | Context-scoped base surface / body text                |
+| `--card` / `--card-foreground`       | Panel card colors                                      |
+| `--muted` / `--muted-foreground`     | Week numbers, hints, and muted surfaces                |
+| `--border` / `--input`               | Dividers, borders, and input controls                  |
+| `--ring`                             | Keyboard focus ring                                    |
+| `--radius`                           | Panel and control radius                               |
+| `--popover` / `--popover-foreground` | Overlay background/text; host menu by default          |
+| `--popover-shadow`                   | Calendar panel and overlay shadow; host dialog default |
+| `--sidebar`                          | Dock outer background; transparent by default          |
 
 ## Development
 

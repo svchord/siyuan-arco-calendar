@@ -29,16 +29,17 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-.sy-calendar-root,
+.sy-calendar-popup,
+.sy-calendar-dock,
 .sy-calendar-portal,
-.sy-calendar-setting,
-.sy-calendar-popup {
-  --background: var(--b3-menu-background, #ffffff);
-  --foreground: var(--b3-theme-on-background, #1f2329);
-  --card: var(--b3-menu-background, #ffffff);
-  --card-foreground: var(--b3-theme-on-background, #1f2329);
-  --popover: var(--b3-menu-background, #ffffff);
-  --popover-foreground: var(--b3-theme-on-background, #1f2329);
+.sy-calendar-setting {
+  --background: var(--b3-menu-background);
+  --foreground: var(--b3-theme-on-background);
+  --card: var(--b3-menu-background);
+  --card-foreground: var(--b3-theme-on-background);
+  --popover: var(--b3-menu-background);
+  --popover-foreground: var(--b3-theme-on-background);
+  --popover-shadow: var(--b3-dialog-shadow);
   /*
    * Emphasis surfaces (selected day, primary action, the "has a daily note" disc
    * and the heatmap ramp).
@@ -48,17 +49,17 @@
    */
   --primary: var(--arco-calendar-accent, oklch(0.205 0 0));
   --primary-foreground: var(--arco-calendar-accent-foreground, oklch(0.985 0 0));
-  --secondary: var(--b3-list-hover, #f4f5f7);
-  --secondary-foreground: var(--b3-theme-on-background, #1f2329);
-  --muted: var(--b3-list-hover, #f4f5f7);
-  --muted-foreground: var(--b3-theme-on-surface, #6b7280);
-  --accent: var(--b3-list-hover, #f4f5f7);
-  --accent-foreground: var(--b3-theme-on-background, #1f2329);
+  --secondary: var(--b3-list-hover);
+  --secondary-foreground: var(--b3-theme-on-background);
+  --muted: var(--b3-list-hover);
+  --muted-foreground: var(--b3-theme-on-surface);
+  --accent: var(--b3-list-hover);
+  --accent-foreground: var(--b3-theme-on-background);
   --destructive: #dc2626;
   --task-color: #d97706;
-  --border: var(--b3-border-color, #e5e7eb);
-  --input: var(--b3-border-color, #e5e7eb);
-  --ring: var(--b3-theme-on-surface, #6b7280);
+  --border: var(--b3-border-color);
+  --input: var(--b3-border-color);
+  --ring: var(--b3-theme-on-surface);
   --radius: 0.625rem;
   --radius-md: calc(var(--radius) - 2px);
   font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
@@ -68,24 +69,16 @@
 .sy-calendar-portal.dark,
 .sy-calendar-setting.dark,
 .sy-calendar-popup.dark {
-  --background: var(--b3-menu-background, #262626);
-  --foreground: var(--b3-theme-on-background, #e5e5e5);
-  --card: var(--b3-menu-background, #262626);
-  --card-foreground: var(--b3-theme-on-background, #e5e5e5);
-  --popover: var(--b3-menu-background, #262626);
-  --popover-foreground: var(--b3-theme-on-background, #e5e5e5);
   /* Same indirection as the light block, with the Vega neutral dark counterparts. */
   --primary: var(--arco-calendar-accent, oklch(0.922 0 0));
   --primary-foreground: var(--arco-calendar-accent-foreground, oklch(0.205 0 0));
-  --secondary: var(--b3-list-hover, #404040);
-  --secondary-foreground: var(--b3-theme-on-background, #e5e5e5);
-  --muted: var(--b3-list-hover, #404040);
-  --muted-foreground: var(--b3-theme-on-surface, #a3a3a3);
-  --accent: var(--b3-list-hover, #404040);
-  --accent-foreground: var(--b3-theme-on-background, #e5e5e5);
   --destructive: #f87171;
   --task-color: #fbbf24;
-  --border: var(--b3-border-color, rgba(255, 255, 255, 0.12));
-  --input: var(--b3-border-color, rgba(255, 255, 255, 0.16));
-  --ring: var(--b3-theme-on-surface, #a3a3a3);
+}
+
+/* The dock paints the host sidebar behind it; keep inner control bases transparent so
+   they inherit that surface, while still allowing a per-context --background override. */
+.sy-calendar-dock {
+  --sidebar: transparent;
+  --background: transparent;
 }
