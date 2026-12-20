@@ -12,7 +12,8 @@
           "jsonpath": "$.version"
         }
       ],
-      "draft": true
+      "draft": true,
+      "force-tag-creation": true
     }
   }
 }
