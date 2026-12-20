@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.5.0](https://github.com/svchord/siyuan-arco-calendar/compare/v2.4.0...v2.5.0) (2026-12-20)
+
+
+### Features
+
+* 入口位置仅保留顶栏和边栏 ([443e3d3](https://github.com/svchord/siyuan-arco-calendar/commit/443e3d39f2709dbb1bf3dbeeff442e97b34042fd))
+* 日历弹窗接入通用菜单式浮层协议 ([bf82993](https://github.com/svchord/siyuan-arco-calendar/commit/bf829931dc5013ae3785383fe96ada1329dcbf4a))
+
+
+### Bug Fixes
+
+* 拆分日历顶栏、边栏与弹层表面变量 ([47730cb](https://github.com/svchord/siyuan-arco-calendar/commit/47730cbceb7451a4b4b081277795e353fe234f29))
+* 边栏日历背景继承宿主侧边栏 ([cde947b](https://github.com/svchord/siyuan-arco-calendar/commit/cde947bef2cfa9255754bb7ef07d09f755a45f1a))
+
 ## [2.4.0](https://github.com/svchord/siyuan-arco-calendar/compare/v2.3.1...v2.4.0) (2026-11-03)
 
 
