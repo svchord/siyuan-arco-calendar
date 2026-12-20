@@ -299,6 +299,38 @@ describe('CalendarPanel', () => {
     await waitFor(() => expect(panelMocks.openDailyNote).toHaveBeenCalled());
     await waitFor(() => expect(panelMocks.refreshActivity).toHaveBeenCalled());
   });
+
+  it('marks the settings popover as a menu popup and lets the protocol take over closing', async () => {
+    const user = userEvent.setup();
+    renderWithHost(<CalendarPanel />);
+
+    await user.click(screen.getByRole('button', { name: 'Calendar settings' }));
+    const popup = await waitFor(() => {
+      const el = document.querySelector<HTMLElement>('.sy-calendar-portal[data-ts-popup="menu"]');
+      expect(el).not.toBeNull();
+      return el!;
+    });
+
+    let closeEvent: CustomEvent<{ close: () => void }> | undefined;
+    popup.addEventListener(
+      'ts-popup-close',
+      (event) => {
+        closeEvent = event as CustomEvent<{ close: () => void }>;
+        event.preventDefault();
+        closeEvent.detail.close();
+      },
+      { once: true }
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Calendar settings' }));
+
+    expect(closeEvent).toBeDefined();
+    expect(closeEvent?.bubbles).toBe(true);
+    expect(closeEvent?.cancelable).toBe(true);
+    expect(popup.style.getPropertyValue('visibility')).toBe('hidden');
+    expect(popup.style.getPropertyValue('transition')).toBe('none');
+    await waitFor(() => expect(document.querySelector('.sy-calendar-portal[data-ts-popup="menu"]')).toBeNull());
+  });
 });
 
 describe('CalendarSettings', () => {
