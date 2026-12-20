@@ -2,7 +2,7 @@
   "name": "arco-calendar",
   "author": "svchord",
   "url": "https://github.com/svchord/siyuan-arco-calendar",
-  "version": "2.8.0",
+  "version": "2.9.0",
   "minAppVersion": "3.8.5",
   "backends": [
     "all"
