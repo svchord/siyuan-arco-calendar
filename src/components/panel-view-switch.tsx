@@ -10,6 +10,8 @@ export type PanelViewMode = 'calendar' | 'heatmap';
  * selector. Re-measure when a locale is added or a label is reworded.
  */
 const TAB_LABEL = 'block max-w-[5.5rem] truncate';
+// Keep the active pill on the shared surface token in dark mode too.
+const TAB_TRIGGER = 'dark:data-active:bg-background';
 
 export function PanelViewSwitch({ view, onChange }: { view: PanelViewMode; onChange: (view: PanelViewMode) => void }) {
   const { i18n } = useHost();
@@ -22,10 +24,10 @@ export function PanelViewSwitch({ view, onChange }: { view: PanelViewMode; onCha
       className="shrink-0 gap-0"
     >
       <TabsList aria-label={`${i18n.calendarView} / ${i18n.heatmapView}`}>
-        <TabsTrigger value="calendar" data-panel-view="calendar">
+        <TabsTrigger value="calendar" data-panel-view="calendar" className={TAB_TRIGGER}>
           <span className={TAB_LABEL}>{i18n.calendarView}</span>
         </TabsTrigger>
-        <TabsTrigger value="heatmap" data-panel-view="heatmap">
+        <TabsTrigger value="heatmap" data-panel-view="heatmap" className={TAB_TRIGGER}>
           <span className={TAB_LABEL}>{i18n.heatmapView}</span>
         </TabsTrigger>
       </TabsList>

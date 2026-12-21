@@ -74,10 +74,10 @@
   --popover-foreground: var(--b3-theme-on-background);
 }
 
-/* 3. 边栏日历：默认透出宿主侧边栏，内部控件基色也随透明壳体 */
+/* 3. 边栏日历：外层透出宿主侧边栏，内部控件基色动态跟随宿主侧边栏实际底色 */
 .sy-calendar-dock {
   --sidebar: transparent;
-  --background: transparent;
+  --background: var(--arco-calendar-dock-surface, var(--b3-theme-background));
 }
 
 /* 暗色模式单独覆盖 */
@@ -92,7 +92,7 @@
 
 默认情况下 `--primary` 回退到 Vega 预设的中性色阶。开启设置中的「使用主题色」后，插件改为在 `<html>` 上发布 `--arco-calendar-accent` / `--arco-calendar-accent-foreground`，由它们接管 `--primary`，从而跟随思源主题强调色；想固定配色时覆盖上面两个变量即可。
 
-三类背景互相独立：顶栏面板的 `--background`、二级浮层的 `--popover` / `--background`、边栏的 `--sidebar` / `--background` 分别作用在各自包装层上，覆盖其中一个不会影响其他场景。顶栏面板和二级浮层默认对齐宿主 menu（`--b3-menu-background`）；边栏外层默认 `--sidebar: transparent` 透出宿主侧边栏，内部控件基色默认 `--background: transparent` 跟随该表面，需要单独指定边栏内部控件颜色时在 `.sy-calendar-dock` 上覆盖 `--background`。阴影通过 `--popover-shadow` 覆盖，默认跟随 `--b3-dialog-shadow`。
+三类背景互相独立：顶栏面板的 `--background`、二级浮层的 `--popover` / `--background`、边栏的 `--sidebar` / `--background` 分别作用在各自包装层上，覆盖其中一个不会影响其他场景。顶栏面板和二级浮层默认对齐宿主 menu（`--b3-menu-background`）；边栏外层默认 `--sidebar: transparent` 透出宿主侧边栏，插件会在运行时读取宿主侧边栏实际绘制出的背景色写入 `--arco-calendar-dock-surface`，内部控件基色默认使用 `--background: var(--arco-calendar-dock-surface, var(--b3-theme-background))` 并随主题/侧栏模式变化同步更新；需要固定颜色时在 `.sy-calendar-dock` 上覆盖 `--background` 即可（覆盖优先级高于插件默认值）。阴影通过 `--popover-shadow` 覆盖，默认跟随 `--b3-dialog-shadow`。
 
 主要使用的变量：
 
@@ -108,6 +108,7 @@
 | `--popover` / `--popover-foreground` | 二级浮层背景和文字，默认宿主菜单 |
 | `--popover-shadow`                   | 日历面板和弹层阴影，默认宿主阴影 |
 | `--sidebar`                          | 边栏外层背景，默认透明透出宿主   |
+| `--arco-calendar-dock-surface`       | 运行时采样到的宿主侧边栏底色     |
 
 ## 开发
 

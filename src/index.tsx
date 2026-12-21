@@ -4,6 +4,7 @@ import { CalendarApp } from '@/components/calendar-app';
 import { DEFAULT_SETTINGS, isValidSettings, normalizeSettings, type PluginSettings } from '@/lib/storage';
 import { type HostContextValue } from '@/lib/host';
 import { CALENDAR_ICON_ID, CALENDAR_ICON_SVG, resolveCalendarIconId, watchForHostCalendarIcon } from '@/lib/icons';
+import { DOCK_SURFACE_VAR, watchHostSurface } from '@/lib/dock-surface';
 import { CALENDAR_HEATMAP_WIDTH, CALENDAR_PANEL_WIDTH } from '@/lib/layout';
 import { getAnchorRect, positionPopup, type AnchorRect } from '@/lib/popup-position';
 import { closeMenuPopup } from '@/lib/menu-popup';
@@ -24,6 +25,7 @@ export default class ArcoCalendarPlugin extends Plugin {
   private popupRoot?: Root;
   private dockId?: string;
   private dockRoots = new Map<HTMLElement, Root>();
+  private dockSurfaceCleanups = new Map<HTMLElement, () => void>();
   private cleanupPopupListeners?: () => void;
   private popupResizeObserver?: ResizeObserver;
   private entryMounted = false;
@@ -156,6 +158,10 @@ export default class ArcoCalendarPlugin extends Plugin {
       root.unmount();
     }
     this.dockRoots.clear();
+    for (const stopSurface of this.dockSurfaceCleanups.values()) {
+      stopSurface();
+    }
+    this.dockSurfaceCleanups.clear();
   }
 
   private addTopItem() {
@@ -186,6 +192,7 @@ export default class ArcoCalendarPlugin extends Plugin {
 
   private addDockItem() {
     const dockRoots = this.dockRoots;
+    const dockSurfaceCleanups = this.dockSurfaceCleanups;
     const registration = this.addDock({
       id: DOCK_ID,
       config: {
@@ -199,6 +206,14 @@ export default class ArcoCalendarPlugin extends Plugin {
       init: (dock) => {
         const element = dock.element as HTMLElement;
         element.classList.add('sy-calendar-dock');
+        const stopSurface = watchHostSurface(element, (color) => {
+          if (color) {
+            element.style.setProperty(DOCK_SURFACE_VAR, color);
+          } else {
+            element.style.removeProperty(DOCK_SURFACE_VAR);
+          }
+        });
+        dockSurfaceCleanups.set(element, stopSurface);
         const root = createRoot(element);
         root.render(
           <CalendarApp host={this.host} settings={this.settings} onSettingsChange={this.handleSettingsChange} />
@@ -207,6 +222,8 @@ export default class ArcoCalendarPlugin extends Plugin {
       },
       destroy() {
         const element = this.element as HTMLElement;
+        dockSurfaceCleanups.get(element)?.();
+        dockSurfaceCleanups.delete(element);
         const root = dockRoots.get(element);
         root?.unmount();
         dockRoots.delete(element);

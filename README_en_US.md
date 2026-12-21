@@ -74,10 +74,10 @@ The plugin uses shadcn/Base UI CSS variables, which can be overridden in a theme
   --popover-foreground: var(--b3-theme-on-background);
 }
 
-/* 3. Dock calendar: shows the host sidebar; control bases stay transparent */
+/* 3. Dock calendar: shows the host sidebar; control bases follow the sampled host sidebar colour */
 .sy-calendar-dock {
   --sidebar: transparent;
-  --background: transparent;
+  --background: var(--arco-calendar-dock-surface, var(--b3-theme-background));
 }
 
 /* Dark-mode overrides */
@@ -92,7 +92,7 @@ The plugin uses shadcn/Base UI CSS variables, which can be overridden in a theme
 
 By default `--primary` falls back to the Vega neutral palette. With the "use theme color" setting enabled, the plugin publishes `--arco-calendar-accent` / `--arco-calendar-accent-foreground` on `<html>` and those take over `--primary`, so emphasis surfaces follow the SiYuan accent. Override the two variables above to pin a fixed palette instead.
 
-The three backgrounds are independent: the top-bar panel's `--background`, the overlays' `--popover` / `--background`, and the dock's `--sidebar` / `--background` are scoped to their own wrappers, so overriding one does not affect the others. The top-bar panel and overlays follow the host menu (`--b3-menu-background`) by default. The dock shell uses `--sidebar: transparent` to show the host sidebar, and its inner control bases use `--background: transparent` so they follow that surface; override `--background` on `.sy-calendar-dock` to give dock controls a separate color. Shadows use `--popover-shadow` (defaults to the host's `--b3-dialog-shadow`).
+The three backgrounds are independent: the top-bar panel's `--background`, the overlays' `--popover` / `--background`, and the dock's `--sidebar` / `--background` are scoped to their own wrappers, so overriding one does not affect the others. The top-bar panel and overlays follow the host menu (`--b3-menu-background`) by default. The dock shell uses `--sidebar: transparent` to show the host sidebar; at runtime the plugin samples the actual painted sidebar background colour into `--arco-calendar-dock-surface`, so inner control bases use `--background: var(--arco-calendar-dock-surface, var(--b3-theme-background))` and follow theme/sidebar-mode changes; override `--background` on `.sy-calendar-dock` to pin a custom color (your declaration takes precedence over the plugin default). Shadows use `--popover-shadow` (defaults to the host's `--b3-dialog-shadow`).
 
 Main variables:
 
@@ -108,6 +108,7 @@ Main variables:
 | `--popover` / `--popover-foreground` | Overlay background/text; host menu by default          |
 | `--popover-shadow`                   | Calendar panel and overlay shadow; host dialog default |
 | `--sidebar`                          | Dock outer background; transparent by default          |
+| `--arco-calendar-dock-surface`       | Runtime-sampled host sidebar surface colour            |
 
 ## Development
 

@@ -29,10 +29,7 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-.sy-calendar-popup,
-.sy-calendar-dock,
-.sy-calendar-portal,
-.sy-calendar-setting {
+:where(.sy-calendar-popup, .sy-calendar-dock, .sy-calendar-portal, .sy-calendar-setting) {
   --background: var(--b3-menu-background);
   --foreground: var(--b3-theme-on-background);
   --card: var(--b3-menu-background);
@@ -76,9 +73,10 @@
   --task-color: #fbbf24;
 }
 
-/* The dock paints the host sidebar behind it; keep inner control bases transparent so
-   they inherit that surface, while still allowing a per-context --background override. */
-.sy-calendar-dock {
+/* The dock shell stays transparent so the host sidebar shows through. Inner controls
+   use the surface color sampled at runtime from the host sidebar, falling back to
+   --b3-theme-background; users can still pin --background on .sy-calendar-dock. */
+:where(.sy-calendar-dock) {
   --sidebar: transparent;
-  --background: transparent;
+  --background: var(--arco-calendar-dock-surface, var(--b3-theme-background));
 }
