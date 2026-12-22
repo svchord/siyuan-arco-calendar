@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.5.1](https://github.com/svchord/siyuan-arco-calendar/compare/v2.5.0...v2.5.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* 动态采样宿主侧边栏底色 ([b778c60](https://github.com/svchord/siyuan-arco-calendar/commit/b778c60e46e158dcfe75791ab4748c30031a3b34))
+
 ## [2.5.0](https://github.com/svchord/siyuan-arco-calendar/compare/v2.4.0...v2.5.0) (2026-12-20)
 
 
